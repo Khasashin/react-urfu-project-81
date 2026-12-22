@@ -10,20 +10,31 @@
 
 ## Стек
 
-- JavaScript
+- TypeScript
+- Vitest
+- oxlint / oxfmt
 
 ## Установка
-
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
 
 ```bash
 git clone https://github.com/Khasashin/react-urfu-project-81.git
 cd react-urfu-project-81
+npm ci
 ```
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+```ts
+import HexletCode from '@hexlet/code';
+
+const template = { name: 'rob', job: 'hexlet', gender: 'm' };
+const form = HexletCode.formFor(template, { url: '/users' }, (f) => {
+  f.input('name', { class: 'user-input' });
+  f.input('job', { as: 'textarea', rows: 50, cols: 50 });
+});
+
+console.log(form);
+```
 
 ---
 

@@ -3,9 +3,11 @@
     "node_modules/",
     "coverage/",
     "dist/",
+    "__fixtures__/",
     "*.json",
     "*.md",
     "*.yml",
-    "*.yaml"
+    "*.yaml",
+    "*.html"
   ]
 }
