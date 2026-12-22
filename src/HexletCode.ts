@@ -1,10 +1,10 @@
 import FormBuilder, { type Template } from "./FormBuilder.js";
-import Tag from "./Tag.js";
+import Tag, { type TagAttributes } from "./Tag.js";
 
-export type FormOptions = {
+export type FormOptions = TagAttributes & {
   url?: string;
   method?: string;
-} & Record<string, string | number | boolean | undefined>;
+};
 
 export default class HexletCode {
   static formFor(
@@ -15,6 +15,14 @@ export default class HexletCode {
     const { url = "#", method = "post", ...rest } = options;
     const builder = new FormBuilder(template);
     callback?.(builder);
-    return new Tag("form", { action: url, method, ...rest }, builder.render()).toString();
+
+    const body = builder
+      .getElements()
+      .map(({ tag, attributes, body: elementBody }) =>
+        new Tag(tag, attributes, elementBody).toString(),
+      )
+      .join("");
+
+    return new Tag("form", { action: url, method, ...rest }, body).toString();
   }
 }

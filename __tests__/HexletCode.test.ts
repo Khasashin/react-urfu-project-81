@@ -31,7 +31,7 @@ describe("HexletCode.formFor", () => {
     );
   });
 
-  it("generates input and default textarea fields", () => {
+  it("generates input and default textarea fields with labels", () => {
     const html = HexletCode.formFor(template, { method: "post" }, (f) => {
       f.input("name");
       f.input("job", { as: "textarea" });
@@ -57,6 +57,25 @@ describe("HexletCode.formFor", () => {
     expect(html).toBe(readFixture("form-textarea-override.html"));
   });
 
+  it("renders a full form with default submit button", () => {
+    const html = HexletCode.formFor(template, { method: "post" }, (f) => {
+      f.input("name");
+      f.input("job", { as: "textarea" });
+      f.submit();
+    });
+
+    expect(html).toBe(readFixture("form-full.html"));
+  });
+
+  it("supports custom label, labelHtml, and custom submit text", () => {
+    const html = HexletCode.formFor(template, { method: "post" }, (f) => {
+      f.input("job", { label: "Profession", labelHtml: { class: "label-lg" } });
+      f.submit("Wow");
+    });
+
+    expect(html).toBe(readFixture("form-label-options.html"));
+  });
+
   it("renders empty value for undefined template fields", () => {
     const html = HexletCode.formFor({ bio: undefined, name: undefined }, {}, (f) => {
       f.input("name");
@@ -64,7 +83,7 @@ describe("HexletCode.formFor", () => {
     });
 
     expect(html).toBe(
-      '<form action="#" method="post"><input name="name" type="text" value=""><textarea cols="20" rows="40" name="bio"></textarea></form>',
+      '<form action="#" method="post"><label for="name">Name</label><input name="name" type="text" value=""><label for="bio">Bio</label><textarea cols="20" rows="40" name="bio"></textarea></form>',
     );
   });
 

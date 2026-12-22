@@ -30,7 +30,8 @@ import HexletCode from '@hexlet/code';
 const template = { name: 'rob', job: 'hexlet', gender: 'm' };
 const form = HexletCode.formFor(template, { url: '/users' }, (f) => {
   f.input('name', { class: 'user-input' });
-  f.input('job', { as: 'textarea', rows: 50, cols: 50 });
+  f.input('job', { as: 'textarea', rows: 50, cols: 50, label: 'Profession' });
+  f.submit('Wow');
 });
 
 console.log(form);
