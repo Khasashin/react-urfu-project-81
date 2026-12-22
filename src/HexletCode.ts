@@ -23,6 +23,6 @@ export default class HexletCode {
       )
       .join("");
 
-    return new Tag("form", { action: url, method, ...rest }, body).toString();
+    return new Tag("form", { method, action: url, ...rest }, body).toString();
   }
 }

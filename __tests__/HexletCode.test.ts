@@ -13,21 +13,21 @@ describe("HexletCode.formFor", () => {
   const template = { name: "rob", job: "hexlet", gender: "m" };
 
   it("generates an empty form with default action and method", () => {
-    expect(HexletCode.formFor(template)).toBe('<form action="#" method="post"></form>');
+    expect(HexletCode.formFor(template)).toBe('<form method="post" action="#"></form>');
     expect(HexletCode.formFor(template, {}, () => {})).toBe(
-      '<form action="#" method="post"></form>',
+      '<form method="post" action="#"></form>',
     );
   });
 
   it("uses provided url as action attribute", () => {
     expect(HexletCode.formFor(template, { url: "/users" }, () => {})).toBe(
-      '<form action="/users" method="post"></form>',
+      '<form method="post" action="/users"></form>',
     );
   });
 
   it("supports custom method and extra attributes", () => {
     expect(HexletCode.formFor(template, { url: "/users", method: "get", class: "form" })).toBe(
-      '<form action="/users" method="get" class="form"></form>',
+      '<form method="get" action="/users" class="form"></form>',
     );
   });
 
@@ -83,7 +83,7 @@ describe("HexletCode.formFor", () => {
     });
 
     expect(html).toBe(
-      '<form action="#" method="post"><label for="name">Name</label><input name="name" type="text" value=""><label for="bio">Bio</label><textarea cols="20" rows="40" name="bio"></textarea></form>',
+      '<form method="post" action="#"><label for="name">Name</label><input name="name" type="text" value=""><label for="bio">Bio</label><textarea cols="20" rows="40" name="bio"></textarea></form>',
     );
   });
 
